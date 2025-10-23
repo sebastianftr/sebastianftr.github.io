@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Perfil GitHub — sebastianftr</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#06b6d4;
+      --glass: rgba(255,255,255,0.03);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    body{
+      margin:0; background:linear-gradient(180deg,#020617 0%, #061226 100%); color:#e6eef8;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+    }
+    .container{max-width:1000px;margin:0 auto;}
+    header{display:flex;gap:20px;align-items:center;margin-bottom:24px;}
+    .avatar{width:120px;height:120px;border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,0.06)}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    h1{margin:0;font-size:24px}
+    .meta{color:var(--muted);margin-top:6px;font-size:14px}
+    .stats{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+    .chip{background:var(--glass);padding:8px 12px;border-radius:999px;color:var(--muted);font-weight:600;font-size:13px}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:20px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    .repos{display:grid;gap:12px;margin-top:12px}
+    .repo{padding:12px;border-radius:10px;background:rgba(255,255,255,0.01);display:flex;flex-direction:column;gap:8px}
+    .repo .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .repo a{color:#dbeafe;text-decoration:none;font-weight:700}
+    .repo p{margin:0;color:var(--muted);font-size:14px}
+    .lang{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+    .lang .dot{width:12px;height:12px;border-radius:99px;background:#94a3b8;display:inline-block}
+    .small{font-size:13px;color:var(--muted)}
+    .loading{opacity:0.7}
+    footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;background:linear-gradient(90deg,var(--accent),#60a5fa);color:#022; font-weight:700;text-decoration:none}
+    .error{color:#ffb4b4;background:rgba(255,80,80,0.06);padding:10px;border-radius:8px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="avatar card" id="avatarWrapper">
+        <!-- Avatar loaded by JS -->
+        <img id="avatar" alt="Avatar de GitHub" src="" />
+      </div>
+      <div>
+        <h1 id="name">Cargando...</h1>
+        <div class="meta" id="bio">Cargando bio...</div>
+        <div class="stats" id="basicStats"></div>
+        <div style="margin-top:10px">
+          <a id="githubProfileLink" class="btn" target="_blank" rel="noopener">Ver en GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <main>
+        <section class="card">
+          <h2 style="margin:0 0 8px 0">Repositorios</h2>
+          <div id="repos" class="repos">
+            <div class="small loading">Cargando repositorios…</div>
+          </div>
+        </section>
+
+        <section class="card" style="margin-top:12px">
+          <h3 style="margin:0 0 8px 0">Acerca de</h3>
+          <div id="details" class="small">Cargando detalles…</div>
+        </section>
+      </main>
+
+      <aside>
+        <div class="card">
+          <h3 style="margin:0 0 8px 0">Estadísticas</h3>
+          <div id="sidebarStats" class="small">Cargando…</div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3 style="margin:0 0 8px 0">Enlaces</h3>
+          <div id="links" class="small">
+            <div id="blogLink"></div>
+            <div id="company"></div>
+            <div id="location"></div>
+            <div id="email"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      Página generada dinámicamente desde la API pública de GitHub para el usuario <strong>sebastianftr</strong>.
+    </footer>
+  </div>
+
+  <script>
+    const username = "sebastianftr";
+
+    function el(id){ return document.getElementById(id); }
+
+    async function fetchJSON(url){
+      const res = await fetch(url);
+      // intenta parsear JSON si hay cuerpo
+      const json = await res.json().catch(() => null);
+      if(!res.ok){
+        const msg = (json && json.message) ? json.message : `${res.status} ${res.statusText}`;
+        throw new Error(msg);
+      }
+      return json;
+    }
+
+    function safeUrl(url){
+      if(!url) return '';
+      // añadir protocolo si falta
+      if(!/^https?:\/\//i.test(url)) return 'https://' + url;
+      return url;
+    }
+
+    function repoCard(repo){
+      const a = document.createElement('a');
+      a.href = repo.html_url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = repo.name;
+
+      const titleRow = document.createElement('div');
+      titleRow.className = 'row';
+
+      const left = document.createElement('div');
+      left.appendChild(a);
+
+      const right = document.createElement('div');
+      right.className = 'small';
+      right.textContent = '★ ' + repo.stargazers_count;
+
+      titleRow.appendChild(left);
+      titleRow.appendChild(right);
+
+      const desc = document.createElement('p');
+      desc.textContent = repo.description || '';
+
+      const meta = document.createElement('div');
+      meta.className = 'lang';
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      meta.appendChild(dot);
+      const lang = document.createElement('span');
+      lang.textContent = repo.language || '—';
+      meta.appendChild(lang);
+
+      const container = document.createElement('div');
+      container.className = 'repo';
+      container.appendChild(titleRow);
+      if(repo.description) container.appendChild(desc);
+      container.appendChild(meta);
+
+      return container;
+    }
+
+    async function init(){
+      try{
+        const user = await fetchJSON('https://api.github.com/users/' + username);
+        // fill header
+        const avatarEl = el('avatar');
+        if(user.avatar_url){
+          avatarEl.src = user.avatar_url + (user.avatar_url.includes('?') ? '&s=400' : '?s=400');
+        } else {
+          avatarEl.src = '';
+        }
+        avatarEl.alt = (user.login || username) + ' avatar';
+        el('name').textContent = user.name || user.login || username;
+        el('bio').textContent = user.bio || '';
+        const profileLink = el('githubProfileLink');
+        profileLink.href = user.html_url || ('https://github.com/' + username);
+
+        const basicStats = el('basicStats');
+        basicStats.innerHTML = '';
+        const chips = [
+          ['Repos', user.public_repos || 0],
+          ['Gists', user.public_gists || 0],
+          ['Followers', user.followers || 0],
+          ['Following', user.following || 0]
+        ];
+        for(const [k,v] of chips){
+          const c = document.createElement('div');
+          c.className = 'chip';
+          c.textContent = `${k}: ${v}`;
+          basicStats.appendChild(c);
+        }
+
+        const details = el('details');
+        details.innerHTML = '';
+        if(user.created_at){
+          const created = new Date(user.created_at).toLocaleDateString();
+          const dCreated = document.createElement('div');
+          dCreated.textContent = 'Registrado: ' + created;
+          details.appendChild(dCreated);
+        }
+        if(user.login){
+          const dLogin = document.createElement('div');
+          dLogin.textContent = 'Usuario: ' + user.login;
+          details.appendChild(dLogin);
+        }
+
+        const sidebarStats = el('sidebarStats');
+        sidebarStats.innerHTML = '';
+        const nameDiv = document.createElement('div');
+        nameDiv.textContent = 'Nombre: ' + (user.name || '');
+        sidebarStats.appendChild(nameDiv);
+        const bioDiv = document.createElement('div');
+        bioDiv.className = 'small';
+        bioDiv.textContent = 'Bio: ' + (user.bio || '—');
+        sidebarStats.appendChild(bioDiv);
+
+        // Links
+        const linksRoot = el('links');
+        linksRoot.innerHTML = '';
+        const blogRoot = el('blogLink');
+        blogRoot.innerHTML = '';
+        if(user.blog){
+          const a = document.createElement('a');
+          a.href = safeUrl(user.blog);
+          a.target = '_blank';
+          a.rel = 'noopener';
+          a.textContent = user.blog;
+          const wrapper = document.createElement('div');
+          wrapper.textContent = 'Web: ';
+          wrapper.appendChild(a);
+          blogRoot.appendChild(wrapper);
+        }
+        const companyRoot = el('company');
+        companyRoot.innerHTML = '';
+        if(user.company){
+          const c = document.createElement('div');
+          c.textContent = 'Empresa: ' + user.company;
+          companyRoot.appendChild(c);
+        }
+        const locationRoot = el('location');
+        locationRoot.innerHTML = '';
+        if(user.location){
+          const l = document.createElement('div');
+          l.textContent = 'Ubicación: ' + user.location;
+          locationRoot.appendChild(l);
+        }
+        const emailRoot = el('email');
+        emailRoot.innerHTML = '';
+        if(user.email){
+          const e = document.createElement('div');
+          e.textContent = 'Mail: ' + user.email;
+          emailRoot.appendChild(e);
+        }
+
+        // repos
+        const reposContainer = el('repos');
+        reposContainer.innerHTML = '';
+        const loading = document.createElement('div');
+        loading.className = 'small loading';
+        loading.textContent = 'Cargando repositorios…';
+        reposContainer.appendChild(loading);
+
+        let repos = await fetchJSON('https://api.github.com/users/' + username + '/repos?per_page=100&sort=updated');
+        // sort by stargazers_count desc then updated
+        repos.sort((a,b) => {
+          const stars = (b.stargazers_count || 0) - (a.stargazers_count || 0);
+          if(stars !== 0) return stars;
+          const da = new Date(a.updated_at || 0).getTime();
+          const db = new Date(b.updated_at || 0).getTime();
+          return db - da;
+        });
+
+        reposContainer.innerHTML = '';
+        if(!repos || repos.length === 0){
+          const none = document.createElement('div');
+          none.className = 'small';
+          none.textContent = 'No se encontraron repositorios públicos.';
+          reposContainer.appendChild(none);
+        } else {
+          for(const r of repos){
+            reposContainer.appendChild(repoCard(r));
+          }
+        }
+
+      } catch(err){
+        console.error(err);
+        const root = document.querySelector('.container');
+        const errEl = document.createElement('div');
+        errEl.className = 'error card';
+        errEl.textContent = 'Error al cargar datos desde la API de GitHub: ' + (err.message || err);
+        root.insertAdjacentElement('afterbegin', errEl);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
