@@ -1,298 +1,235 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Perfil GitHub — sebastianftr</title>
-  <style>
-    :root{
-      --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#06b6d4;
-      --glass: rgba(255,255,255,0.03);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-    }
-    body{
-      margin:0; background:linear-gradient(180deg,#020617 0%, #061226 100%); color:#e6eef8;
-      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
-      padding:32px;
-    }
-    .container{max-width:1000px;margin:0 auto;}
-    header{display:flex;gap:20px;align-items:center;margin-bottom:24px;}
-    .avatar{width:120px;height:120px;border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,0.06)}
-    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
-    h1{margin:0;font-size:24px}
-    .meta{color:var(--muted);margin-top:6px;font-size:14px}
-    .stats{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
-    .chip{background:var(--glass);padding:8px 12px;border-radius:999px;color:var(--muted);font-weight:600;font-size:13px}
-    .grid{display:grid;grid-template-columns:1fr 360px;gap:20px}
-    @media (max-width:900px){.grid{grid-template-columns:1fr}}
-    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
-    .repos{display:grid;gap:12px;margin-top:12px}
-    .repo{padding:12px;border-radius:10px;background:rgba(255,255,255,0.01);display:flex;flex-direction:column;gap:8px}
-    .repo .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-    .repo a{color:#dbeafe;text-decoration:none;font-weight:700}
-    .repo p{margin:0;color:var(--muted);font-size:14px}
-    .lang{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
-    .lang .dot{width:12px;height:12px;border-radius:99px;background:#94a3b8;display:inline-block}
-    .small{font-size:13px;color:var(--muted)}
-    .loading{opacity:0.7}
-    footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
-    .btn{display:inline-block;padding:8px 12px;border-radius:8px;background:linear-gradient(90deg,var(--accent),#60a5fa);color:#022; font-weight:700;text-decoration:none}
-    .error{color:#ffb4b4;background:rgba(255,80,80,0.06);padding:10px;border-radius:8px}
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sebastián Freire — 夜にコードを書く</title>
+<meta name="description" content="Portafolio de Sebastián Freire, estudiante de Ingeniería de Software en la Universidad Técnica de Ambato." />
+<link rel="icon" href="https://github.com/sebastianftr.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Noto+Serif+JP:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#060606; --panel:#0e0e0e; --line:#1f1414; --text:#e6e6e6; --muted:#8a8a8a;
+    --red:#c4161c; --blood:#8b0000; --deep:#3b0a0a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+  ::selection{background:var(--red);color:#fff}
+  a{color:inherit;text-decoration:none}
+
+  /* fondo: niebla roja + grano + lluvia */
+  .fog{position:fixed;inset:0;z-index:-3;
+    background:radial-gradient(60% 50% at 80% 10%,rgba(139,0,0,.35),transparent 70%),
+               radial-gradient(50% 40% at 10% 90%,rgba(59,10,10,.6),transparent 70%),var(--bg)}
+  .grain{position:fixed;inset:-50%;z-index:-2;opacity:.06;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation:grain 1s steps(4) infinite}
+  @keyframes grain{0%{transform:translate(0,0)}50%{transform:translate(-3%,2%)}100%{transform:translate(2%,-3%)}}
+  #rain{position:fixed;inset:0;z-index:-1;pointer-events:none}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;
+    padding:18px 6vw;background:linear-gradient(#060606ee,#06060600);backdrop-filter:blur(4px)}
+  .logo{font-family:"Noto Serif JP",serif;font-weight:700;letter-spacing:.1em;color:var(--red)}
+  nav ul{display:flex;gap:28px;list-style:none;font-size:.9rem;color:var(--muted)}
+  nav a:hover{color:var(--red)}
+  @media(max-width:640px){nav ul{display:none}}
+
+  section{padding:110px 6vw;max-width:1150px;margin:0 auto}
+  .tag{font-family:"Fira Code",monospace;color:var(--red);font-size:.85rem;letter-spacing:.2em;text-transform:uppercase}
+  h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:8px 0 40px;display:flex;align-items:center;gap:16px}
+  h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--blood),transparent)}
+
+  /* hero */
+  .hero{min-height:100vh;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:40px;padding-top:140px}
+  @media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center}}
+  .kanji{position:absolute;right:4vw;top:18vh;writing-mode:vertical-rl;font-family:"Noto Serif JP",serif;
+    font-size:clamp(3rem,9vw,7rem);color:transparent;-webkit-text-stroke:1px rgba(196,22,28,.35);z-index:-1;user-select:none}
+  .hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1;letter-spacing:-.02em}
+  .hero h1 span{color:var(--red);text-shadow:0 0 30px rgba(196,22,28,.6)}
+  .typed{font-family:"Fira Code",monospace;color:var(--muted);margin:22px 0 32px;min-height:1.6em}
+  .typed b{color:var(--text);font-weight:500}
+  .cursor{display:inline-block;width:9px;height:1.1em;background:var(--red);vertical-align:-3px;animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:0}}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  @media(max-width:860px){.btns{justify-content:center}}
+  .btn{padding:12px 24px;border:1px solid var(--blood);font-family:"Fira Code",monospace;font-size:.9rem;transition:.3s;position:relative;overflow:hidden}
+  .btn.primary{background:var(--blood)}
+  .btn:hover{box-shadow:0 0 24px rgba(196,22,28,.55);border-color:var(--red);transform:translateY(-2px)}
+
+  .avatar-wrap{position:relative;justify-self:center;width:min(320px,70vw);aspect-ratio:1}
+  .ring{position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(196,22,28,.6);animation:spin 18s linear infinite}
+  .ring.two{inset:-30px;border:1px solid rgba(139,0,0,.3);animation-duration:30s;animation-direction:reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .avatar-wrap img{width:100%;height:100%;object-fit:cover;border-radius:50%;filter:grayscale(1) contrast(1.15);
+    border:2px solid var(--blood);box-shadow:0 0 60px rgba(139,0,0,.5);transition:.5s}
+  .avatar-wrap:hover img{filter:grayscale(.2) contrast(1.1)}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  @media(max-width:860px){.about{grid-template-columns:1fr}}
+  .code{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--red);padding:24px;
+    font-family:"Fira Code",monospace;font-size:.88rem;overflow-x:auto;white-space:pre;color:#bdbdbd}
+  .k{color:var(--red)} .s{color:#d9a5a5} .c{color:#555}
+  .about p{color:#bdbdbd;margin-bottom:16px}
+
+  /* skills */
+  .skills{display:flex;flex-wrap:wrap;gap:12px}
+  .skill{padding:10px 18px;border:1px solid var(--line);background:var(--panel);font-family:"Fira Code",monospace;font-size:.85rem;transition:.25s}
+  .skill:hover{border-color:var(--red);color:var(--red);transform:translateY(-3px)}
+
+  /* projects */
+  .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .card{background:var(--panel);border:1px solid var(--line);padding:28px;position:relative;overflow:hidden;transition:.35s}
+  .card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(196,22,28,.18),transparent 60%);opacity:0;transition:.35s}
+  .card:hover{border-color:var(--blood);transform:translateY(-6px)}
+  .card:hover::before{opacity:1}
+  .card .n{font-family:"Fira Code",monospace;color:var(--red);font-size:.8rem}
+  .card h3{font-size:1.3rem;margin:10px 0}
+  .card p{color:#9a9a9a;font-size:.95rem;position:relative}
+  .card .st{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;position:relative}
+  .card .st span{font-family:"Fira Code",monospace;font-size:.72rem;color:var(--muted);border:1px solid var(--line);padding:3px 9px}
+
+  /* stats */
+  .stats{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+  .stats img{max-width:100%;border:1px solid var(--line)}
+
+  footer{text-align:center;padding:60px 6vw 40px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+  footer .jp{font-family:"Noto Serif JP",serif;color:var(--red);font-size:1.1rem;margin-bottom:8px}
+  footer .links{display:flex;justify-content:center;gap:22px;margin:16px 0}
+  footer .links a:hover{color:var(--red)}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.7,.2,1)}
+  .reveal.on{opacity:1;transform:none}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="avatar card" id="avatarWrapper">
-        <!-- Avatar loaded by JS -->
-        <img id="avatar" alt="Avatar de GitHub" src="" />
-      </div>
-      <div>
-        <h1 id="name">Cargando...</h1>
-        <div class="meta" id="bio">Cargando bio...</div>
-        <div class="stats" id="basicStats"></div>
-        <div style="margin-top:10px">
-          <a id="githubProfileLink" class="btn" target="_blank" rel="noopener">Ver en GitHub</a>
-        </div>
-      </div>
-    </header>
+<div class="fog"></div><div class="grain"></div><canvas id="rain"></canvas>
 
-    <div class="grid">
-      <main>
-        <section class="card">
-          <h2 style="margin:0 0 8px 0">Repositorios</h2>
-          <div id="repos" class="repos">
-            <div class="small loading">Cargando repositorios…</div>
-          </div>
-        </section>
+<nav>
+  <a class="logo" href="#">SF・夜</a>
+  <ul>
+    <li><a href="#about">sobre mí</a></li>
+    <li><a href="#skills">arsenal</a></li>
+    <li><a href="#projects">proyectos</a></li>
+    <li><a href="#stats">stats</a></li>
+  </ul>
+</nav>
 
-        <section class="card" style="margin-top:12px">
-          <h3 style="margin:0 0 8px 0">Acerca de</h3>
-          <div id="details" class="small">Cargando detalles…</div>
-        </section>
-      </main>
-
-      <aside>
-        <div class="card">
-          <h3 style="margin:0 0 8px 0">Estadísticas</h3>
-          <div id="sidebarStats" class="small">Cargando…</div>
-        </div>
-
-        <div class="card" style="margin-top:12px">
-          <h3 style="margin:0 0 8px 0">Enlaces</h3>
-          <div id="links" class="small">
-            <div id="blogLink"></div>
-            <div id="company"></div>
-            <div id="location"></div>
-            <div id="email"></div>
-          </div>
-        </div>
-      </aside>
+<section class="hero">
+  <div class="kanji">静かにコード</div>
+  <div class="reveal">
+    <p class="tag">// software engineering student</p>
+    <h1>Sebastián<br><span>Freire</span></h1>
+    <p class="typed">&gt; <b id="typed"></b><span class="cursor"></span></p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/sebastianftr" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="#projects">Proyectos</a>
+      <a class="btn" href="mailto:sebastianfreire101@gmail.com">Contacto</a>
     </div>
-
-    <footer>
-      Página generada dinámicamente desde la API pública de GitHub para el usuario <strong>sebastianftr</strong>.
-    </footer>
   </div>
+  <div class="avatar-wrap reveal">
+    <div class="ring"></div><div class="ring two"></div>
+    <img src="https://github.com/sebastianftr.png" alt="Foto de perfil de Sebastián Freire" />
+  </div>
+</section>
 
-  <script>
-    const username = "sebastianftr";
+<section id="about">
+  <p class="tag">01</p>
+  <h2>sobre mí</h2>
+  <div class="about reveal">
+    <div>
+      <p>Soy estudiante de <b>Ingeniería de Software</b> en la <b>Universidad Técnica de Ambato</b> (FISEI), en Ecuador.</p>
+      <p>Me interesa el desarrollo backend, el diseño de bases de datos y construir software mantenible trabajando en equipo con metodologías ágiles como Scrum.</p>
+      <p>Mi meta a futuro: crear un dispositivo con inteligencia artificial para el hogar.</p>
+    </div>
+<div class="code"><span class="c">// sebastian.js</span>
+<span class="k">const</span> sebastian = {
+  rol: <span class="s">"Software Engineering student"</span>,
+  uni: <span class="s">"UTA — FISEI"</span>,
+  ubicacion: <span class="s">"Ambato, Ecuador"</span>,
+  enfoque: [<span class="s">"Backend"</span>, <span class="s">"DB"</span>, <span class="s">"Agile"</span>],
+  aprendiendo: [<span class="s">"Spring Boot"</span>, <span class="s">"React"</span>],
+  ahora: <span class="s">"EduMonitor AI"</span>,
+};</div>
+  </div>
+</section>
 
-    function el(id){ return document.getElementById(id); }
+<section id="skills">
+  <p class="tag">02</p>
+  <h2>arsenal</h2>
+  <div class="skills reveal">
+    <span class="skill">Java</span><span class="skill">JavaScript</span><span class="skill">TypeScript</span>
+    <span class="skill">C#</span><span class="skill">Python</span><span class="skill">PHP</span>
+    <span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">Tailwind</span>
+    <span class="skill">React</span><span class="skill">Node.js</span><span class="skill">Spring Boot</span>
+    <span class="skill">MySQL</span><span class="skill">PostgreSQL</span><span class="skill">MongoDB</span>
+    <span class="skill">Git</span><span class="skill">Docker</span><span class="skill">Linux</span><span class="skill">Scrum</span>
+  </div>
+</section>
 
-    async function fetchJSON(url){
-      const res = await fetch(url);
-      // intenta parsear JSON si hay cuerpo
-      const json = await res.json().catch(() => null);
-      if(!res.ok){
-        const msg = (json && json.message) ? json.message : `${res.status} ${res.statusText}`;
-        throw new Error(msg);
-      }
-      return json;
-    }
+<section id="projects">
+  <p class="tag">03</p>
+  <h2>proyectos</h2>
+  <div class="projects">
+    <div class="card reveal"><span class="n">壱 / 01</span><h3>FitAccess</h3>
+      <p>Sistema de control de acceso y gestión para un gimnasio, desarrollado en equipo de 5.</p>
+      <div class="st"><span>Java</span><span>Git</span></div></div>
+    <div class="card reveal"><span class="n">弐 / 02</span><h3>EduMonitor AI</h3>
+      <p>Agente de IA conectado a Moodle que detecta estudiantes con bajo rendimiento y sugiere refuerzos al docente.</p>
+      <div class="st"><span>IA</span><span>Moodle</span><span>Scrum</span></div></div>
+    <div class="card reveal"><span class="n">参 / 03</span><h3>Ruta Viva</h3>
+      <p>Plataforma web de venta de pasajes interprovinciales, proyecto en equipo.</p>
+      <div class="st"><span>Web</span><span>Equipo</span></div></div>
+    <div class="card reveal"><span class="n">肆 / 04</span><h3>cuartoB</h3>
+      <p>Proyecto web con HTML y PHP servido con Apache sobre XAMPP.</p>
+      <div class="st"><span>HTML</span><span>PHP</span><span>Apache</span></div></div>
+  </div>
+</section>
 
-    function safeUrl(url){
-      if(!url) return '';
-      // añadir protocolo si falta
-      if(!/^https?:\/\//i.test(url)) return 'https://' + url;
-      return url;
-    }
+<section id="stats">
+  <p class="tag">04</p>
+  <h2>stats</h2>
+  <div class="stats reveal">
+    <img loading="lazy" alt="Estadísticas de GitHub" src="https://github-readme-stats.vercel.app/api?username=sebastianftr&show_icons=true&hide_border=true&bg_color=0e0e0e&title_color=c4161c&icon_color=8b0000&text_color=c9c9c9" />
+    <img loading="lazy" alt="Racha de contribuciones" src="https://streak-stats.demolab.com?user=sebastianftr&hide_border=true&background=0e0e0e&ring=8b0000&fire=c4161c&currStreakLabel=c4161c&sideLabels=c9c9c9&currStreakNum=e6e6e6&sideNums=e6e6e6&dates=7a7a7a" />
+  </div>
+</section>
 
-    function repoCard(repo){
-      const a = document.createElement('a');
-      a.href = repo.html_url;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.textContent = repo.name;
+<footer>
+  <p class="jp">「 静かにコードを書く 」</p>
+  <p>escribir código en silencio</p>
+  <div class="links">
+    <a href="https://github.com/sebastianftr" target="_blank" rel="noopener">GitHub</a>
+    <a href="mailto:sebastianfreire101@gmail.com">Email</a>
+  </div>
+  <p>© 2026 Sebastián Freire · Ambato, Ecuador</p>
+</footer>
 
-      const titleRow = document.createElement('div');
-      titleRow.className = 'row';
+<script>
+  // texto que se escribe solo
+  const lines=["Ingeniería de Software — UTA","Backend con Java ☕","Code in silence. Ship in the dark.","Ambato, Ecuador 🇪🇨"];
+  const el=document.getElementById("typed");let li=0,ci=0,del=false;
+  (function type(){const t=lines[li];el.textContent=t.slice(0,ci);
+    if(!del&&ci<t.length){ci++;setTimeout(type,70)}
+    else if(!del){del=true;setTimeout(type,1600)}
+    else if(ci>0){ci--;setTimeout(type,35)}
+    else{del=false;li=(li+1)%lines.length;setTimeout(type,300)}})();
 
-      const left = document.createElement('div');
-      left.appendChild(a);
+  // aparecer al hacer scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("on")}),{threshold:.15});
+  document.querySelectorAll(".reveal").forEach(r=>io.observe(r));
 
-      const right = document.createElement('div');
-      right.className = 'small';
-      right.textContent = '★ ' + repo.stargazers_count;
-
-      titleRow.appendChild(left);
-      titleRow.appendChild(right);
-
-      const desc = document.createElement('p');
-      desc.textContent = repo.description || '';
-
-      const meta = document.createElement('div');
-      meta.className = 'lang';
-      const dot = document.createElement('span');
-      dot.className = 'dot';
-      meta.appendChild(dot);
-      const lang = document.createElement('span');
-      lang.textContent = repo.language || '—';
-      meta.appendChild(lang);
-
-      const container = document.createElement('div');
-      container.className = 'repo';
-      container.appendChild(titleRow);
-      if(repo.description) container.appendChild(desc);
-      container.appendChild(meta);
-
-      return container;
-    }
-
-    async function init(){
-      try{
-        const user = await fetchJSON('https://api.github.com/users/' + username);
-        // fill header
-        const avatarEl = el('avatar');
-        if(user.avatar_url){
-          avatarEl.src = user.avatar_url + (user.avatar_url.includes('?') ? '&s=400' : '?s=400');
-        } else {
-          avatarEl.src = '';
-        }
-        avatarEl.alt = (user.login || username) + ' avatar';
-        el('name').textContent = user.name || user.login || username;
-        el('bio').textContent = user.bio || '';
-        const profileLink = el('githubProfileLink');
-        profileLink.href = user.html_url || ('https://github.com/' + username);
-
-        const basicStats = el('basicStats');
-        basicStats.innerHTML = '';
-        const chips = [
-          ['Repos', user.public_repos || 0],
-          ['Gists', user.public_gists || 0],
-          ['Followers', user.followers || 0],
-          ['Following', user.following || 0]
-        ];
-        for(const [k,v] of chips){
-          const c = document.createElement('div');
-          c.className = 'chip';
-          c.textContent = `${k}: ${v}`;
-          basicStats.appendChild(c);
-        }
-
-        const details = el('details');
-        details.innerHTML = '';
-        if(user.created_at){
-          const created = new Date(user.created_at).toLocaleDateString();
-          const dCreated = document.createElement('div');
-          dCreated.textContent = 'Registrado: ' + created;
-          details.appendChild(dCreated);
-        }
-        if(user.login){
-          const dLogin = document.createElement('div');
-          dLogin.textContent = 'Usuario: ' + user.login;
-          details.appendChild(dLogin);
-        }
-
-        const sidebarStats = el('sidebarStats');
-        sidebarStats.innerHTML = '';
-        const nameDiv = document.createElement('div');
-        nameDiv.textContent = 'Nombre: ' + (user.name || '');
-        sidebarStats.appendChild(nameDiv);
-        const bioDiv = document.createElement('div');
-        bioDiv.className = 'small';
-        bioDiv.textContent = 'Bio: ' + (user.bio || '—');
-        sidebarStats.appendChild(bioDiv);
-
-        // Links
-        const linksRoot = el('links');
-        linksRoot.innerHTML = '';
-        const blogRoot = el('blogLink');
-        blogRoot.innerHTML = '';
-        if(user.blog){
-          const a = document.createElement('a');
-          a.href = safeUrl(user.blog);
-          a.target = '_blank';
-          a.rel = 'noopener';
-          a.textContent = user.blog;
-          const wrapper = document.createElement('div');
-          wrapper.textContent = 'Web: ';
-          wrapper.appendChild(a);
-          blogRoot.appendChild(wrapper);
-        }
-        const companyRoot = el('company');
-        companyRoot.innerHTML = '';
-        if(user.company){
-          const c = document.createElement('div');
-          c.textContent = 'Empresa: ' + user.company;
-          companyRoot.appendChild(c);
-        }
-        const locationRoot = el('location');
-        locationRoot.innerHTML = '';
-        if(user.location){
-          const l = document.createElement('div');
-          l.textContent = 'Ubicación: ' + user.location;
-          locationRoot.appendChild(l);
-        }
-        const emailRoot = el('email');
-        emailRoot.innerHTML = '';
-        if(user.email){
-          const e = document.createElement('div');
-          e.textContent = 'Mail: ' + user.email;
-          emailRoot.appendChild(e);
-        }
-
-        // repos
-        const reposContainer = el('repos');
-        reposContainer.innerHTML = '';
-        const loading = document.createElement('div');
-        loading.className = 'small loading';
-        loading.textContent = 'Cargando repositorios…';
-        reposContainer.appendChild(loading);
-
-        let repos = await fetchJSON('https://api.github.com/users/' + username + '/repos?per_page=100&sort=updated');
-        // sort by stargazers_count desc then updated
-        repos.sort((a,b) => {
-          const stars = (b.stargazers_count || 0) - (a.stargazers_count || 0);
-          if(stars !== 0) return stars;
-          const da = new Date(a.updated_at || 0).getTime();
-          const db = new Date(b.updated_at || 0).getTime();
-          return db - da;
-        });
-
-        reposContainer.innerHTML = '';
-        if(!repos || repos.length === 0){
-          const none = document.createElement('div');
-          none.className = 'small';
-          none.textContent = 'No se encontraron repositorios públicos.';
-          reposContainer.appendChild(none);
-        } else {
-          for(const r of repos){
-            reposContainer.appendChild(repoCard(r));
-          }
-        }
-
-      } catch(err){
-        console.error(err);
-        const root = document.querySelector('.container');
-        const errEl = document.createElement('div');
-        errEl.className = 'error card';
-        errEl.textContent = 'Error al cargar datos desde la API de GitHub: ' + (err.message || err);
-        root.insertAdjacentElement('afterbegin', errEl);
-      }
-    }
-
-    init();
-  </script>
+  // lluvia roja sutil
+  const c=document.getElementById("rain"),x=c.getContext("2d");let drops=[];
+  function size(){c.width=innerWidth;c.height=innerHeight;
+    drops=Array.from({length:Math.floor(innerWidth/14)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,l:8+Math.random()*18,v:4+Math.random()*6}))}
+  size();addEventListener("resize",size);
+  (function rain(){x.clearRect(0,0,c.width,c.height);x.strokeStyle="rgba(196,22,28,.18)";x.lineWidth=1;
+    for(const d of drops){x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x-1,d.y+d.l);x.stroke();d.y+=d.v;
+      if(d.y>c.height){d.y=-d.l;d.x=Math.random()*c.width}}
+    requestAnimationFrame(rain)})();
+</script>
 </body>
 </html>
